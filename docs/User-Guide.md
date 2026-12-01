@@ -13,7 +13,8 @@ Download the launcher executable and checksum file from the official public [rel
 Verify the download in PowerShell:
 
 ```powershell
-Get-FileHash -LiteralPath '.\GTA-VI-Launcher.exe' -Algorithm SHA256
+$launcher = Read-Host 'Enter the path to the downloaded launcher executable'
+Get-FileHash -LiteralPath $launcher -Algorithm SHA256
 Get-Content -LiteralPath '.\SHA256SUMS.txt'
 ```
 
@@ -50,7 +51,7 @@ The managed integrations in 1.0.39 include:
 | --- | --- |
 | XCL, Alternate XCL, XCL NVIDIA | [xcl-dev/xcl](https://github.com/xcl-dev/xcl); branches and profiles differ. |
 | VIctory | [Marvisak/VIctory](https://github.com/Marvisak/VIctory). |
-| VIctory GTA6 fork | [fxceless/victory-fork](https://github.com/fxceless/victory-fork). |
+| VIctory fork (fxceless) | [fxceless/victory-fork](https://github.com/fxceless/victory-fork). |
 | VIctory AMD (Belobug) | [Belobug/VIctory-Belobug-AMD](https://github.com/Belobug/VIctory-Belobug-AMD). |
 | VIctory NVIDIA 8 GB | [soldsawn/victory-nvidia-8gb](https://github.com/soldsawn/victory-nvidia-8gb). |
 | VItoriaBr | [uiliannn/VItoriaBr](https://github.com/uiliannn/VItoriaBr). |
@@ -80,7 +81,7 @@ ScarlettPort and Kelvaroq have specific reviewed integration paths. The reviewed
 
 ## 6. PS5 projects
 
-The PS5 section contains experimental research projects, source references and supported Windows portable release workflows. A listing is not a claim that GTA VI or another title runs. Follow each project's own requirements and only use authorized files. Some projects are source-only or not conventional emulators; they may require manual setup.
+The PS5 section contains experimental research projects, source references and supported Windows portable release workflows. A listing is not a claim that any particular title runs. Follow each project's own requirements and only use authorized files. Some projects are source-only or not conventional emulators; they may require manual setup.
 
 ## 7. Updates and rollback
 
@@ -90,13 +91,13 @@ In Emulators, select a managed runtime and use its update action. Source install
 
 Where available, use the previous-build action to roll back an emulator. The selected runtime can be updated separately, or the supported batch update workflow can be used. Installed-only idle updates respect existing settings and busy conditions. Updating the launcher does not itself update game files or emulator saves.
 
-Do not force a rollback while a game or installer is running. If the launcher itself needs manual recovery, close it, retain a copy of the current executable, and restore GTA-VI-Launcher.previous.exe if present. Automatic update settings may need adjustment to prevent immediately reinstalling the newer release.
+Do not force a rollback while a game or installer is running. If the launcher itself needs manual recovery, close it, retain a copy of the current executable, and restore the corresponding `.previous.exe` backup if present. Automatic update settings may need adjustment to prevent immediately reinstalling the newer release.
 
 ## 8. Performance and shader preparation
 
 Start with the upstream-reviewed profile, then make one change at a time. NVIDIA and AMD profiles are not interchangeable. Lowering texture quality may reduce memory pressure but can affect visual fidelity. A reported FPS peak is not a sustained frame rate.
 
-Mako PreCache can prepare shaders and, where supported, known pipelines. In 1.0.39 the managed preparation routes cover the XCL variants, VIctory GTA6 fork, NVIDIA 8 GB, Flamingo, cool_fox and KLBF. Other runtime integrations may not support it. Preparation can take time and consume memory. A cache is specific to the runtime and its compatible configuration; do not copy or clear caches indiscriminately.
+Mako PreCache can prepare shaders and, where supported, known pipelines. In 1.0.39 the managed preparation routes cover the XCL variants, VIctory fork (fxceless), NVIDIA 8 GB, Flamingo, cool_fox and KLBF. Other runtime integrations may not support it. Preparation can take time and consume memory. A cache is specific to the runtime and its compatible configuration; do not copy or clear caches indiscriminately.
 
 For a fair comparison, use the same scene, save, resolution, graphics settings, and comparable cache state. Compare frame times, stutters, RAM and VRAM pressure, not just the highest FPS. Persistent shaders, correct resource handling and stable game timing are more important than artificial frame-rate gains.
 
