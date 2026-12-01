@@ -22,7 +22,7 @@ Mako6Launcher brings emulator discovery, managed runtime builds, launch profiles
 
 ## Getting started
 
-1. Download **GTA-VI-Launcher.exe** and **SHA256SUMS.txt** from the latest release.
+1. Download **the Windows launcher executable** and **SHA256SUMS.txt** from the latest release.
 2. Verify the executable's SHA-256 against the checksum before running it.
 3. Place the executable in a writable folder on a Windows x64 PC.
 4. Open Settings and select your own authorized local game files.
