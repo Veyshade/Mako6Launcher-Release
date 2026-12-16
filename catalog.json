@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "distribution": {
+    "state": "paused",
+    "message": "New downloads and updates are paused during a review of bundled content, dependencies and licensing. Previously published packages have not been certified."
+  },
+  "updatedAt": "2026-12-16",
+  "builds": [
+    {
+      "version": "1.0.50",
+      "tag": "v1.0.50",
+      "publishedAt": "2026-11-27T16:33:38Z",
+      "channel": "Historical",
+      "status": "unreviewed",
+      "notes": "Public release record; not certified for distribution.",
+      "downloads": []
+    },
+    {
+      "version": "1.0.49",
+      "tag": "v1.0.49",
+      "publishedAt": "2026-11-27T15:58:51Z",
+      "channel": "Historical",
+      "status": "unreviewed",
+      "notes": "Public release record; not certified for distribution.",
+      "downloads": []
+    },
+    {
+      "version": "1.0.48",
+      "tag": "v1.0.48",
+      "publishedAt": "2026-11-27T15:17:09Z",
+      "channel": "Historical",
+      "status": "unreviewed",
+      "notes": "Public release record; not certified for distribution.",
+      "downloads": []
+    },
+    {
+      "version": "1.0.47",
+      "tag": "v1.0.47",
+      "publishedAt": "2026-11-27T15:14:51Z",
+      "channel": "Historical",
+      "status": "unreviewed",
+      "notes": "Public release record; not certified for distribution.",
+      "downloads": []
+    },
+    {
+      "version": "1.0.46",
+      "tag": "v1.0.46",
+      "publishedAt": "2026-11-27T14:06:08Z",
+      "channel": "Historical",
+      "status": "unreviewed",
+      "notes": "Public release record; not certified for distribution.",
+      "downloads": []
+    }
+  ]
+}
