@@ -1,7 +1,8 @@
 # Mako 6 website
 
-Static public project hub styled using the desktop launcher palette and original Mako artwork. Only the most recent public launcher release is listed. No game files, private launcher source, or third-party runtime binaries are hosted here.
+A focused launcher landing page with the actual Mako logo, icon and sunset artwork. The old /builds/ route redirects to the install section. No version history, runtime binaries or private source is hosted here.
 
-Manage the site by editing catalog.json. Keep exactly one release record with a unique tag and correct publication timestamp. Distribution remains paused pending review. Downloads require active distribution, explicit build approval, and a successful match against the latest public GitHub release endpoint. If the API fails or the catalog is outdated, download links remain unavailable. Only HTTPS asset URLs from the matching release in the official public repository are permitted.
+## Manage installation
+The one Install action is gated by catalog.json. Keep exactly one current public release record. Distribution is paused until review is complete. To publish an approved installer after review, set distribution.state to active, build.status to approved, and set downloads to exactly one object with kind installer and its official release asset URL. The website independently checks the latest public release tag, timestamp and uploaded asset before enabling the button. A stale or failed verification leaves it disabled. No automatic installation is performed by the browser.
 
-Publish the gh-pages branch root with GitHub Pages. Preview with python -m http.server 8765 and visit http://localhost:8765/builds/.
+Preview with python -m http.server 8765. GitHub Pages publishes the gh-pages branch root.

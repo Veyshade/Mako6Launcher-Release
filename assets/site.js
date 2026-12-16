@@ -1,19 +1,37 @@
 'use strict';
-const root=document.body.dataset.root,page=document.body.dataset.page,app=document.querySelector('#app');
-const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const date=x=>{const d=new Date(x);return Number.isNaN(+d)?'Unknown':new Intl.DateTimeFormat('en-US',{dateStyle:'medium',timeZone:'UTC'}).format(d)};
-const label=s=>s==='approved'?'Approved':s==='withdrawn'?'Withdrawn':'Not certified';
-const safe=(url,tag)=>{try{const u=new URL(url);return u.protocol==='https:'&&u.hostname==='github.com'&&!u.username&&!u.password&&u.pathname.startsWith('/Veyshade/Mako6Launcher-Release/releases/download/'+encodeURIComponent(tag)+'/')&&!u.search&&!u.hash?u.href:null}catch{return null}};
-let catalog,rows,latestVerified=false;
-function render(){
-const active=catalog.distribution.state==='active', latest=[...rows].sort((a,b)=>new Date(b.publishedAt)-new Date(a.publishedAt))[0];
-app.innerHTML=`<header><div class="shell"><a class="brand" href="${root}/"><img src="${root}/assets/mako-logo.png" alt="Mako 6 Launcher"></a><nav aria-label="Main navigation"><a href="${root}/" class="${page==='overview'?'active':''}">Overview</a><a href="${root}/builds/" class="${page==='builds'?'active':''}">Builds</a><a href="#project">About</a></nav><span class="topstatus">${active?'Distribution active':'Distribution paused'}</span></div></header><main class="shell"><section class="hero"><div><div class="eyebrow">Mako 6 / Project hub</div><h1>${page==='builds'?'Build <span>catalog.</span>':'Your launch.<br><span>Your control.</span>'}</h1><p>${page==='builds'?'Find the latest public launcher release, its publication date and review status.':'The dedicated home for Mako 6, an independent Windows application for managing authorized local compatibility runtimes and launch profiles.'}</p></div><div class="hero-code">RELEASE CENTER<br>WINDOWS / x64<br><span class="accent">MAKO SYSTEMS // 06</span></div></section><div class="notice" role="status"><strong>${active?'Distribution active':'Distribution temporarily paused'}</strong><p>${esc(catalog.distribution.message)}</p></div><section class="stats" aria-label="Catalog statistics"><div class="stat"><small>Latest catalog record</small><strong>${latest?'v'+esc(latest.version):'—'}</strong><em>${latest?date(latest.publishedAt):'No entries'}</em></div><div class="stat"><small>Catalog entries</small><strong>${rows.length}</strong><em>Current release</em></div><div class="stat"><small>Approved builds</small><strong>${rows.filter(b=>b.status==='approved').length}</strong><em>Explicitly reviewed</em></div><div class="stat"><small>Distribution</small><strong>${active?'Active':'Paused'}</strong><em>${active?'Approved files only':'Downloads disabled'}</em></div></section><section aria-labelledby="build-title"><div class="section-head"><div><h2 id="build-title">${page==='builds'?'Latest build':'Latest launcher'}</h2><p>Only the current public release is listed.</p></div>${page==='overview'?'<a class="button" href="'+root+'/builds/">Latest build →</a>':''}</div><div class="filters"><input id="search" type="search" placeholder="Search version, channel or notes…" aria-label="Search builds"><select id="status" aria-label="Review status"><option value="">All statuses</option><option value="approved">Approved</option><option value="unreviewed">Not certified</option><option value="withdrawn">Withdrawn</option></select><select id="sort" aria-label="Sort builds"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></div><div class="table-wrap"><table><thead><tr><th scope="col">Build</th><th scope="col">Published (UTC)</th><th scope="col">Channel</th><th scope="col">Review status</th><th scope="col">Availability</th></tr></thead><tbody id="rows"></tbody></table></div><div class="catalog-footer"><span id="count" aria-live="polite"></span><span id="sync">Catalog updated ${date(catalog.updatedAt)} · checking public metadata…</span></div></section><div class="grid" id="project"><section class="card"><div class="eyebrow">01 / Project scope</div><h3>Built for your own local setup.</h3><p>Only authorized, user-supplied software is within the intended scope. This site does not host game files or third-party runtime binaries.</p><a href="https://github.com/Veyshade/Mako6Launcher-Release/blob/main/docs/User-Guide.md" target="_blank" rel="noopener noreferrer">Read the user guide ↗</a></section><section class="card"><div class="eyebrow">02 / Transparency</div><h3>Release status matters.</h3><p>Publication history is not a safety certification. Downloads require explicit catalog approval and active distribution status. No fabricated performance scores.</p><a href="${root}/builds/">Browse the build catalog →</a></section></div></main><footer><div class="shell"><span>MAKO 6 · Independent launcher project</span><span>Not affiliated with any game publisher or platform vendor.</span></div></footer>`;
-for(const id of ['search','status','sort'])document.getElementById(id).addEventListener(id==='search'?'input':'change',renderRows);renderRows();
+const repo='Veyshade/Mako6Launcher-Release';
+const version=document.querySelector('#version'),status=document.querySelector('#download-status'),slot=document.querySelector('#install-slot');
+function installerUrl(value,tag){
+  try {
+    const u=new URL(value),prefix='/'+repo+'/releases/download/'+encodeURIComponent(tag)+'/';
+    if(u.protocol!=='https:'||u.host!=='github.com'||u.username||u.password||u.search||u.hash||!u.pathname.startsWith(prefix))return null;
+    const name=decodeURIComponent(u.pathname.slice(prefix.length));
+    return /^[a-zA-Z0-9._ -]+\.exe$/i.test(name)?u.href:null;
+  } catch{return null}
 }
-function renderRows(){
-const q=document.querySelector('#search').value.trim().toLowerCase(),s=document.querySelector('#status').value,sort=document.querySelector('#sort').value;
-const matches=rows.filter(b=>(!s||b.status===s)&&[b.version,b.tag,b.channel,b.notes,label(b.status)].join(' ').toLowerCase().includes(q)).sort((a,b)=>(new Date(b.publishedAt)-new Date(a.publishedAt))*(sort==='oldest'?-1:1));
-document.querySelector('#rows').innerHTML=matches.map(b=>{const files=latestVerified&&catalog.distribution.state==='active'&&b.status==='approved'?(b.downloads||[]).map(d=>{const href=safe(d.url,b.tag);return href?'<a class="button" href="'+esc(href)+'">'+esc(d.label||'Download')+'</a>':''}).filter(Boolean):[];return '<tr><td class="version">v'+esc(b.version)+'<small>'+esc(b.notes)+'</small></td><td>'+date(b.publishedAt)+'</td><td>'+esc(b.channel)+'</td><td><span class="pill '+(b.status==='approved'?'approved':'')+'">'+label(b.status)+'</span></td><td>'+(files.length?files.join(' '):'<span class="subtle">Unavailable</span>')+'</td></tr>'}).join('')||'<tr><td colspan="5" class="empty">No matching builds.</td></tr>';document.querySelector('#count').textContent=matches.length+' of '+rows.length+' catalog entries';
+function enable(url){
+  const link=document.createElement('a');link.className='install';link.href=url;link.innerHTML=slot.querySelector('button').innerHTML;slot.replaceChildren(link);
 }
-async function verify(){const el=document.querySelector('#sync');try{const r=await fetch('https://api.github.com/repos/Veyshade/Mako6Launcher-Release/releases/latest',{headers:{Accept:'application/vnd.github+json'},signal:AbortSignal.timeout(8000)});if(!r.ok)throw Error('HTTP '+r.status);const live=await r.json();if(!live||typeof live.tag_name!=='string')throw Error('Invalid feed');latestVerified=rows.length===1&&rows[0].tag===live.tag_name&&!live.draft&&!live.prerelease&&Date.parse(rows[0].publishedAt)===Date.parse(live.published_at);el.textContent=latestVerified?'Latest public release verified · '+date(catalog.updatedAt):'Catalog is out of date · downloads unavailable';renderRows()}catch{el.textContent='Saved catalog · live verification unavailable · '+date(catalog.updatedAt)}}
-(async()=>{try{const r=await fetch(root+'/catalog.json',{cache:'no-cache'});if(!r.ok)throw Error('Catalog unavailable');catalog=await r.json();if(catalog.schemaVersion!==1||!Array.isArray(catalog.builds)||!catalog.distribution)throw Error('Invalid catalog');rows=catalog.builds;render();verify()}catch{app.innerHTML='<main class="shell"><h1>Mako 6</h1><p>Catalog unavailable. Downloads remain disabled.</p><a href="'+root+'/">Try again</a></main>'}})();
+async function init(){
+  try{
+    const response=await fetch('./catalog.json',{cache:'no-store'});
+    if(!response.ok)throw Error('Catalog unavailable');
+    const c=await response.json();
+    if(c.schemaVersion!==1||!Array.isArray(c.builds)||c.builds.length!==1||!c.distribution)throw Error('Invalid catalog');
+    const build=c.builds[0];
+    version.textContent='Latest listed: v'+build.version;
+    if(c.distribution.state!=='active'){status.textContent='Downloads are temporarily paused during package review.';return;}
+    if(build.status!=='approved'){status.textContent='The latest package is awaiting review.';return;}
+    const response2=await fetch('https://api.github.com/repos/'+repo+'/releases/latest',{headers:{Accept:'application/vnd.github+json'},signal:AbortSignal.timeout(8000),cache:'no-store'});
+    if(!response2.ok)throw Error('Release verification unavailable');
+    const latest=await response2.json();
+    if(latest.tag_name!==build.tag||latest.draft||latest.prerelease||Date.parse(latest.published_at)!==Date.parse(build.publishedAt)){status.textContent='The release is being updated. Installation is temporarily unavailable.';return;}
+    const approved=(build.downloads||[]).filter(d=>d.kind==='installer');
+    const url=approved.length===1?installerUrl(approved[0].url,build.tag):null;
+    if(!url||!Array.isArray(latest.assets)||!latest.assets.some(a=>a.state==='uploaded'&&a.browser_download_url===url)){status.textContent='No approved installer is available for this release.';return;}
+    enable(url);
+    version.textContent='Version '+build.version+' | Latest release';
+    status.textContent='Download the latest Windows launcher.';
+  }catch{status.textContent='Download verification is unavailable. Please try again later.';version.textContent='Version unavailable.';}
+}
+init();
