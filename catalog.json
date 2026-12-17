@@ -1,22 +1,27 @@
 {
     "schemaVersion":  1,
     "distribution":  {
-                         "state":  "paused",
-                         "message":  "New downloads and updates are paused during a review of bundled content, dependencies and licensing. Previously published packages have not been certified."
+                         "state":  "active",
+                         "message":  "The latest approved public installer is available."
                      },
-    "updatedAt":  "2026-12-16",
+    "updatedAt":  "2026-12-17",
     "builds":  [
                    {
-                       "version":  "1.0.50",
-                       "tag":  "v1.0.50",
-                       "publishedAt":  "2026-11-27T16:33:38Z",
+                       "version":  "1.0.164",
+                       "tag":  "v1.0.164",
+                       "publishedAt":  "2026-12-17T13:51:16Z",
                        "channel":  "Current",
-                       "status":  "unreviewed",
-                       "notes":  "Latest public release record; distribution review pending.",
+                       "status":  "approved",
+                       "notes":  "Current reviewed public release.",
                        "downloads":  [
-
+                                         {
+                                             "kind":  "installer",
+                                             "label":  "Install",
+                                             "url":  "https://github.com/Veyshade/Mako6Launcher-Release/releases/download/v1.0.164/Mako6Launcher.exe",
+                                             "sha256":  "c06214c252e67ca176603a42df5545c1993759be71ffb7e6ff49c55222c280c8",
+                                             "size":  68872647
+                                         }
                                      ]
                    }
-               ],
-    "candidateVersion":  "1.0.157"
+               ]
 }
