@@ -6,9 +6,9 @@ The public launcher landing page uses the desktop launcher logo, icon, sunset ar
 
 The launcher checks the official public release repository, validates release version, asset size and SHA-256, then uses its existing replacement/rollback helper. The website checks the same latest stable release and requires an exact match against the approved catalog, including asset digest and size.
 
-Release candidates do not become public downloads until package, dependency and licensing review is complete. The existing repository distribution pause remains in effect. Draft releases are not available to the launcher or website Install action.
+Release candidates do not become public downloads until package, dependency and licensing review is complete. Draft releases are not available to the launcher or website Install action.
 
-For a reviewed public release, publish a stable vX.Y.Z release containing Mako6Launcher.exe and SHA256SUMS.txt (one line: the executable SHA-256, two spaces, Mako6Launcher.exe). Use the local synchronization utility:
+For a reviewed public release, publish a stable vX.Y.Z release containing Mako6Launcher.exe, Mako6Launcher.sha256, and the byte-identical legacy executable alias plus SHA256SUMS.txt. Each checksum file is one line with the executable SHA-256, two spaces, and its corresponding filename. Retain the Windows product identity required by older clients until their migration is complete. The website always uses the canonical Mako6Launcher.exe. Use the local synchronization utility:
  
     powershell -NoProfile -File tools/Sync-ApprovedRelease.ps1 -Tag vX.Y.Z -Preview
     powershell -NoProfile -File tools/Sync-ApprovedRelease.ps1 -Tag vX.Y.Z -ReviewCompleted -Push
