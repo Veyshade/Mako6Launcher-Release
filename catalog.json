@@ -7,9 +7,9 @@
     "updatedAt":  "2026-12-17",
     "builds":  [
                    {
-                       "version":  "1.0.165",
-                       "tag":  "v1.0.165",
-                       "publishedAt":  "2026-12-17T14:00:29Z",
+                       "version":  "1.0.166",
+                       "tag":  "v1.0.166",
+                       "publishedAt":  "2026-12-17T14:59:41Z",
                        "channel":  "Current",
                        "status":  "approved",
                        "notes":  "Current reviewed public release.",
@@ -17,9 +17,9 @@
                                          {
                                              "kind":  "installer",
                                              "label":  "Install",
-                                             "url":  "https://github.com/Veyshade/Mako6Launcher-Release/releases/download/v1.0.165/Mako6Launcher.exe",
-                                             "sha256":  "deddce8a53f351779002eff6db51dbbc5139a41cd4711a5116287daf09840abb",
-                                             "size":  68872728
+                                             "url":  "https://github.com/Veyshade/Mako6Launcher-Release/releases/download/v1.0.166/Mako6Launcher.exe",
+                                             "sha256":  "bac4b20d75665c9ec99f49edc5b9029889c75e4b8104d4d9c65d82f7621cac13",
+                                             "size":  68878901
                                          }
                                      ]
                    }
